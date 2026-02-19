@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#d4af37"/>
+<meta name="description" content="Master every CUET English Vocabulary word. Zero marks lost."/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="CUET Vocab"/>
+<link rel="manifest" href="./manifest.json"/>
+<link rel="apple-touch-icon" href="./icons/icon-192.png"/>
+<title>CUET Vocab Command Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#d4af37;--gold2:#fff5a0;--bg:#0a0a0f;--card:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.09);--text:#f0e6d3;--muted:#6b5f4a;--accent:#a89060;
+  --green:#4caf50;--red:#f44336;--purple:#c0a0ff;--cyan:#5fd4b0;--pink:#ff6b9d;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Crimson Pro',Georgia,serif;overflow-x:hidden;}
+body{position:relative;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(212,175,55,.1) 0%,transparent 60%),
+             radial-gradient(ellipse 50% 40% at 100% 100%,rgba(180,50,50,.07) 0%,transparent 50%);}
+#app{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 14px 80px;}
+/* Typography */
+.cinzel{font-family:'Cinzel',serif;}
+/* Scrollbar */
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#111;}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+@keyframes bounceIn{0%{transform:scale(.75);opacity:0;}60%{transform:scale(1.08);}100%{transform:scale(1);opacity:1;}}
+@keyframes wrongShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.6;}}
+@keyframes spin{to{transform:rotate(360deg);}}
+.fadeUp{animation:fadeUp .45s ease both;}
+.bounceIn{animation:bounceIn .5s ease both;}
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;transition:all .25s ease;}
+.card:hover{background:rgba(255,255,255,.07);}
+/* Buttons */
+btn{display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:10px;
+    cursor:pointer;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.05em;transition:all .18s;
+    -webkit-tap-highlight-color:transparent;}
+.btn-gold{background:var(--gold);color:#000;padding:12px 24px;font-size:14px;}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text);padding:10px 18px;font-size:13px;}
+.btn-ghost:hover{background:rgba(255,255,255,.1);}
+.btn-danger{background:#c0392b;color:#fff;padding:12px 28px;font-size:14px;}
+button:disabled{opacity:.35;cursor:not-allowed!important;}
+/* Input */
+input{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);border-radius:12px;
+      color:var(--text);font-family:'Cinzel',serif;font-size:18px;padding:14px 18px;width:100%;
+      outline:none;text-align:center;letter-spacing:.05em;transition:border-color .2s;}
+input:focus{border-color:var(--gold);}
+/* Progress bar */
+.pbar-wrap{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.pbar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px;transition:width .5s ease;}
+/* Tag */
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;background:rgba(255,255,255,.06);color:#888;}
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+/* Install banner */
+#install-banner{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:rgba(10,10,15,.96);border:1px solid var(--gold);border-radius:16px;padding:14px 20px;
+  max-width:340px;width:90%;z-index:999;animation:fadeUp .4s ease;backdrop-filter:blur(12px);}
+/* Toast */
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);
+  background:var(--gold);color:#000;padding:10px 20px;border-radius:30px;
+  font-family:'Cinzel',serif;font-size:13px;font-weight:700;z-index:9999;
+  transition:transform .3s ease;pointer-events:none;}
+#toast.show{transform:translateX(-50%) translateY(0);}
+/* Responsive */
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr;}
+  .stat-grid{grid-template-columns:repeat(2,1fr)!important;}
+}
+</style>
+</head>
+<body>
+<div id="toast">✓ Saved!</div>
+<div id="install-banner">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div style="font-size:28px;">📲</div>
+    <div>
+      <div class="cinzel" style="font-size:13px;color:var(--gold);font-weight:700;">Install App</div>
+      <div style="font-size:12px;color:var(--accent);margin-top:2px;">Use offline. Study anytime!</div>
+    </div>
+    <button id="install-btn" onclick="installPWA()" style="background:var(--gold);border:none;border-radius:8px;padding:8px 14px;color:#000;font-family:'Cinzel',serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">Install</button>
+    <button onclick="document.getElementById('install-banner').style.display='none'" style="background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;">✕</button>
+  </div>
+</div>
+<div id="app"></div>
+
+<script>
+// =====================================================
+// DATABASE
+// =====================================================
+const DB = {
+  oneWord:[
+    {term:"Numismatist",meaning:"One who collects or studies coins",category:"Professions"},
+    {term:"Philatelist",meaning:"One who collects postage stamps",category:"Professions"},
+    {term:"Misanthrope",meaning:"One who hates or distrusts humankind",category:"Professions"},
+    {term:"Altruist",meaning:"One who selflessly helps others",category:"Professions"},
+    {term:"Theist",meaning:"One who believes in the existence of God",category:"Professions"},
+    {term:"Atheist",meaning:"One who denies the existence of God",category:"Professions"},
+    {term:"Agnostic",meaning:"One who believes God's existence is unknown",category:"Professions"},
+    {term:"Bibliophile",meaning:"One who loves and collects books",category:"Professions"},
+    {term:"Philanthropist",meaning:"One who promotes welfare of others through donations",category:"Professions"},
+    {term:"Polyglot",meaning:"One who knows or uses many languages",category:"Professions"},
+    {term:"Insomniac",meaning:"One who suffers from inability to sleep",category:"Professions"},
+    {term:"Narcissist",meaning:"One who is excessively self-admiring",category:"Professions"},
+    {term:"Omnivore",meaning:"Animal that eats both plants and animals",category:"Professions"},
+    {term:"Theocracy",meaning:"Government ruled by priests or religious authority",category:"Government"},
+    {term:"Plutocracy",meaning:"Government ruled by the wealthy class",category:"Government"},
+    {term:"Oligarchy",meaning:"Government ruled by a small group",category:"Government"},
+    {term:"Anarchy",meaning:"State of society without government or law",category:"Government"},
+    {term:"Autocracy",meaning:"Government by a single ruler with absolute power",category:"Government"},
+    {term:"Gerontocracy",meaning:"Government ruled by the old or elderly",category:"Government"},
+    {term:"Aristocracy",meaning:"Government by the nobility or upper class",category:"Government"},
+    {term:"Patricide",meaning:"The act of killing one's own father",category:"Killing"},
+    {term:"Matricide",meaning:"The act of killing one's own mother",category:"Killing"},
+    {term:"Fratricide",meaning:"The act of killing one's own brother",category:"Killing"},
+    {term:"Regicide",meaning:"The act of killing a king",category:"Killing"},
+    {term:"Infanticide",meaning:"The act of killing an infant",category:"Killing"},
+    {term:"Genocide",meaning:"Deliberate killing of a large group of people",category:"Killing"},
+    {term:"Uxoricide",meaning:"The act of killing one's own wife",category:"Killing"},
+    {term:"Claustrophobia",meaning:"Fear of confined or enclosed spaces",category:"Phobias"},
+    {term:"Agoraphobia",meaning:"Fear of open or crowded public spaces",category:"Phobias"},
+    {term:"Xenophobia",meaning:"Fear or hatred of foreigners",category:"Phobias"},
+    {term:"Acrophobia",meaning:"Fear of heights",category:"Phobias"},
+    {term:"Hydrophobia",meaning:"Fear of water",category:"Phobias"},
+    {term:"Pyromania",meaning:"Obsessive urge to start fires",category:"Phobias"},
+    {term:"Kleptomania",meaning:"Obsessive urge to steal",category:"Phobias"},
+    {term:"Megalomaniac",meaning:"One obsessed with power and wealth",category:"Phobias"},
+  ],
+  idioms:[
+    {idiom:"Cold shoulder",meaning:"To deliberately ignore or be unfriendly to someone",tag:"Body"},
+    {idiom:"Itchy feet",meaning:"A strong desire to travel or move somewhere new",tag:"Body"},
+    {idiom:"Pay through the nose",meaning:"To pay a very high price for something",tag:"Body"},
+    {idiom:"Bite the bullet",meaning:"To endure a painful situation bravely",tag:"Body"},
+    {idiom:"Turn a blind eye",meaning:"To pretend not to notice something wrong",tag:"Body"},
+    {idiom:"Eye to eye",meaning:"To agree completely with someone",tag:"Body"},
+    {idiom:"Head over heels",meaning:"Deeply in love; completely overwhelmed",tag:"Body"},
+    {idiom:"Under one's thumb",meaning:"Completely controlled by someone",tag:"Body"},
+    {idiom:"Costs an arm and a leg",meaning:"Extremely expensive",tag:"Body"},
+    {idiom:"Keep an eye on",meaning:"To watch or monitor carefully",tag:"Body"},
+    {idiom:"Blue blood",meaning:"Person from a noble or aristocratic family",tag:"Color"},
+    {idiom:"Black sheep",meaning:"A member who is a disgrace to the family",tag:"Color"},
+    {idiom:"White elephant",meaning:"A possession that is costly but useless",tag:"Color"},
+    {idiom:"Red tape",meaning:"Excessive bureaucratic procedures",tag:"Color"},
+    {idiom:"Green thumb",meaning:"A natural talent for gardening",tag:"Color"},
+    {idiom:"Caught red-handed",meaning:"Caught in the act of doing wrong",tag:"Color"},
+    {idiom:"Once in a blue moon",meaning:"Something that happens very rarely",tag:"Color"},
+    {idiom:"Yellow journalism",meaning:"Sensational and exaggerated news reporting",tag:"Color"},
+    {idiom:"Dark horse",meaning:"Unknown person who unexpectedly wins or succeeds",tag:"Animal"},
+    {idiom:"Lion's share",meaning:"The largest portion of something",tag:"Animal"},
+    {idiom:"Crocodile tears",meaning:"Fake or insincere show of sadness",tag:"Animal"},
+    {idiom:"Wolf in sheep's clothing",meaning:"A dangerous person pretending to be harmless",tag:"Animal"},
+    {idiom:"Let the cat out of the bag",meaning:"To accidentally reveal a secret",tag:"Animal"},
+    {idiom:"Raining cats and dogs",meaning:"Raining very heavily",tag:"Animal"},
+    {idiom:"Barking up the wrong tree",meaning:"Looking for something in the wrong place",tag:"Animal"},
+    {idiom:"Elephant in the room",meaning:"An obvious problem nobody wants to discuss",tag:"Animal"},
+    {idiom:"Fish out of water",meaning:"Someone uncomfortable in their situation",tag:"Animal"},
+    {idiom:"Kill two birds with one stone",meaning:"Solve two problems with one action",tag:"Animal"},
+  ],
+  confusingWords:[
+    {word1:"Accept",word2:"Except",def1:"To receive or agree to (verb)",def2:"Not including; excluding (preposition)"},
+    {word1:"Access",word2:"Excess",def1:"Right to enter or use something",def2:"More than what is needed"},
+    {word1:"Principal",word2:"Principle",def1:"Head of school; most important",def2:"A fundamental rule or belief"},
+    {word1:"Stationary",word2:"Stationery",def1:"Not moving; fixed in place (adjective)",def2:"Writing materials — paper, pens (noun)"},
+    {word1:"Affect",word2:"Effect",def1:"To influence something (verb)",def2:"A result or consequence (noun)"},
+    {word1:"Complement",word2:"Compliment",def1:"To complete or go well with something",def2:"An expression of praise"},
+    {word1:"Emigrate",word2:"Immigrate",def1:"To leave your country to live elsewhere",def2:"To come to live in a foreign country"},
+    {word1:"Lose",word2:"Loose",def1:"To fail to find; to fail to win",def2:"Not tight; free from constraint"},
+    {word1:"Illusion",word2:"Allusion",def1:"A false or deceptive impression",def2:"An indirect reference to something"},
+    {word1:"Disinterested",word2:"Uninterested",def1:"Impartial; not influenced by personal gain",def2:"Not interested; bored"},
+    {word1:"Eminent",word2:"Imminent",def1:"Famous and respected; distinguished",def2:"About to happen very soon"},
+    {word1:"Adverse",word2:"Averse",def1:"Unfavorable; harmful conditions",def2:"Strongly opposed or reluctant"},
+  ],
+  foreignWords:[
+    {word:"Ad hoc",meaning:"Created for a particular purpose as necessary",origin:"Latin"},
+    {word:"Alma mater",meaning:"The school or university one attended",origin:"Latin"},
+    {word:"Bon voyage",meaning:"Have a good trip! (farewell to a traveler)",origin:"French"},
+    {word:"Carpe diem",meaning:"Seize the day; make the most of now",origin:"Latin"},
+    {word:"De facto",meaning:"Existing in reality whether or not legally recognized",origin:"Latin"},
+    {word:"Modus operandi",meaning:"A particular method or way of doing something",origin:"Latin"},
+    {word:"Status quo",meaning:"The existing state of affairs; current situation",origin:"Latin"},
+    {word:"Vice versa",meaning:"With the main terms in the opposite order",origin:"Latin"},
+    {word:"Vox populi",meaning:"The voice of the people; public opinion",origin:"Latin"},
+    {word:"Carte blanche",meaning:"Complete freedom to act as one wishes",origin:"French"},
+    {word:"Faux pas",meaning:"An embarrassing social blunder or mistake",origin:"French"},
+    {word:"Bona fide",meaning:"Genuine; real; in good faith",origin:"Latin"},
+    {word:"Per se",meaning:"By itself; intrinsically",origin:"Latin"},
+    {word:"Quid pro quo",meaning:"A favor given in return for something",origin:"Latin"},
+    {word:"En masse",meaning:"All together; as a whole group",origin:"French"},
+  ],
+  personalityAdj:[
+    {word:"Taciturn",meaning:"Reserved; saying very little",antonym:"Loquacious"},
+    {word:"Loquacious",meaning:"Extremely talkative",antonym:"Taciturn"},
+    {word:"Benevolent",meaning:"Kind, generous, and charitable",antonym:"Malevolent"},
+    {word:"Malevolent",meaning:"Having a wish to do evil to others",antonym:"Benevolent"},
+    {word:"Diligent",meaning:"Hardworking and careful in one's work",antonym:"Lethargic"},
+    {word:"Lethargic",meaning:"Sluggish and lacking energy",antonym:"Diligent"},
+    {word:"Amiable",meaning:"Friendly and pleasant in manner",antonym:"Hostile"},
+    {word:"Hostile",meaning:"Unfriendly; showing opposition",antonym:"Amiable"},
+    {word:"Arrogant",meaning:"Behaving as if superior to others",antonym:"Humble"},
+    {word:"Humble",meaning:"Modest; having a low view of one's importance",antonym:"Arrogant"},
+    {word:"Cynical",meaning:"Distrustful of human sincerity or goodness",antonym:"Optimistic"},
+    {word:"Magnanimous",meaning:"Generous, noble, and forgiving",antonym:"Miserly"},
+    {word:"Miserly",meaning:"Reluctant to spend money; greedy",antonym:"Magnanimous"},
+    {word:"Intrepid",meaning:"Fearless and adventurous",antonym:"Timid"},
+    {word:"Timid",meaning:"Showing lack of courage or confidence",antonym:"Intrepid"},
+    {word:"Pedantic",meaning:"Overly concerned with minor details and rules",antonym:"Casual"},
+    {word:"Gregarious",meaning:"Sociable; enjoying company of others",antonym:"Reclusive"},
+    {word:"Frugal",meaning:"Careful and economical with money",antonym:"Extravagant"},
+    {word:"Obstinate",meaning:"Stubborn; refusing to change opinion",antonym:"Flexible"},
+    {word:"Candid",meaning:"Truthful and straightforward in expression",antonym:"Evasive"},
+  ],
+  figuresOfSpeech:[
+    {figure:"Simile",definition:"Comparison using 'like' or 'as'",example:"He is as brave as a lion"},
+    {figure:"Metaphor",definition:"Direct comparison without 'like' or 'as'",example:"Life is a journey"},
+    {figure:"Personification",definition:"Giving human qualities to non-human things",example:"The stars danced in the night sky"},
+    {figure:"Oxymoron",definition:"Two contradictory words used together",example:"Deafening silence"},
+    {figure:"Hyperbole",definition:"Extreme exaggeration for emphasis",example:"I've told you a million times!"},
+    {figure:"Alliteration",definition:"Repetition of same consonant sound at start of nearby words",example:"Peter Piper picked a peck"},
+    {figure:"Onomatopoeia",definition:"A word that sounds like what it describes",example:"Buzz, Hiss, Crash, Sizzle"},
+    {figure:"Irony",definition:"Saying the opposite of what you mean",example:"Oh great, another Monday!"},
+    {figure:"Paradox",definition:"A statement that seems contradictory but reveals truth",example:"I know that I know nothing"},
+    {figure:"Pun",definition:"A play on words with multiple meanings",example:"Time flies like an arrow; fruit flies like a banana"},
+    {figure:"Antithesis",definition:"Placing opposite ideas in balanced phrases",example:"It was the best of times, it was the worst of times"},
+    {figure:"Euphemism",definition:"A mild word substituted for a harsh one",example:"Passed away (instead of: died)"},
+  ],
+  spellingList:[
+    {word:"Accommodate",tip:"Double 'c' AND double 'm' — ac-com-mo-date"},
+    {word:"Embarrass",tip:"Double 'r' AND double 's' — em-bar-rass"},
+    {word:"Committee",tip:"Double 'm', double 't', double 'e'"},
+    {word:"Renaissance",tip:"Two 's' sounds — Renais-sance"},
+    {word:"Lieutenant",tip:"Silent 'u' — pronounced 'lef-TEN-ant'"},
+    {word:"Colonel",tip:"Silent 'l' — pronounced 'KER-nel'"},
+    {word:"Vacuum",tip:"Double 'u' at end — vacu-um"},
+    {word:"Separate",tip:"There's a 'RAT' in sepa-RAT-e"},
+    {word:"Necessary",tip:"One collar (c), two socks (ss) — ne-C-SS-ary"},
+    {word:"Privilege",tip:"No 'd' before 'ge' — NOT privelege"},
+    {word:"Recommend",tip:"One 'c', double 'm' — re-c-omm-end"},
+    {word:"Occurrence",tip:"Double 'c', double 'r' — oc-curr-ence"},
+    {word:"Questionnaire",tip:"Two 'n's — question-NAIRE"},
+    {word:"Conscientious",tip:"Has both 'sci' and 'ious' inside"},
+    {word:"Bureaucracy",tip:"Starts with 'bure' — NOT 'burro'"},
+  ]
+};
+
+// =====================================================
+// STATE & UTILS
+// =====================================================
+let state={screen:'home',category:null};
+let mastered=JSON.parse(localStorage.getItem('cuet_mastered')||'[]');
+let quizStats=JSON.parse(localStorage.getItem('cuet_stats')||'{"correct":0,"wrong":0,"streak":0,"maxStreak":0}');
+
+function saveMastered(){localStorage.setItem('cuet_mastered',JSON.stringify(mastered));}
+function saveStats(){localStorage.setItem('cuet_stats',JSON.stringify(quizStats));}
+function markMastered(id){if(!mastered.includes(id)){mastered.push(id);saveMastered();showToast('⭐ Marked as Mastered!');}}
+function shuffle(a){return[...a].sort(()=>Math.random()-.5);}
+function showToast(msg,delay=2000){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),delay);}
+function navigate(screen,cat=null){state={screen,category:cat};render();}
+
+function getItems(cat){return DB[cat]||[];}
+
+function frontText(item,cat){
+  if(cat==='oneWord')return item.term;
+  if(cat==='idioms')return item.idiom;
+  if(cat==='confusingWords')return item.word1+' vs '+item.word2;
+  if(cat==='foreignWords')return item.word;
+  if(cat==='personalityAdj')return item.word;
+  if(cat==='figuresOfSpeech')return item.figure;
+  if(cat==='spellingList')return item.word;
+  return '';
+}
+function backText(item,cat){
+  if(cat==='oneWord')return item.meaning;
+  if(cat==='idioms')return item.meaning;
+  if(cat==='confusingWords')return'<b style="color:var(--gold)">'+item.word1+':</b> '+item.def1+'<br><br><b style="color:var(--purple)">'+item.word2+':</b> '+item.def2;
+  if(cat==='foreignWords')return item.meaning;
+  if(cat==='personalityAdj')return item.meaning;
+  if(cat==='figuresOfSpeech')return item.definition;
+  if(cat==='spellingList')return item.tip;
+  return '';
+}
+function extraText(item,cat){
+  if(cat==='figuresOfSpeech')return'Example: "'+item.example+'"';
+  if(cat==='personalityAdj')return'Antonym: <b>'+item.antonym+'</b>';
+  if(cat==='oneWord')return'Category: '+item.category;
+  if(cat==='idioms')return'Type: '+item.tag+' Idiom';
+  if(cat==='foreignWords')return'Origin: '+item.origin;
+  return'';
+}
+
+// =====================================================
+// RENDER ENGINE
+// =====================================================
+function render(){
+  const app=document.getElementById('app');
+  app.innerHTML='';
+  if(state.screen==='home') renderHome(app);
+  else if(state.screen==='study') renderStudy(app);
+  else if(state.screen==='quiz') renderQuiz(app);
+  else if(state.screen==='match') renderMatch(app);
+  else if(state.screen==='spelling') renderSpelling(app);
+  window.scrollTo(0,0);
+}
+
+// =====================================================
+// HOME SCREEN
+// =====================================================
+const MODULES=[
+  {id:'oneWord',label:'One Word Substitution',icon:'⚡',sub:'Professions · Governments · Killing · Phobias',color:'#d4af37'},
+  {id:'idioms',label:'Idioms & Phrases',icon:'🎭',sub:'Body · Color · Animal Idioms',color:'#c0a0ff'},
+  {id:'confusingWords',label:'Confusing Words',icon:'🔀',sub:'Homophones · Look-alikes',color:'#ff8c69'},
+  {id:'foreignWords',label:'Foreign Words',icon:'🌍',sub:'Latin · French · Etymology',color:'#5fd4b0'},
+  {id:'personalityAdj',label:'Personality Adjectives',icon:'🧠',sub:'Synonyms · Antonyms · Traits',color:'#ff6b9d'},
+  {id:'figuresOfSpeech',label:'Figures of Speech',icon:'✍️',sub:'Simile · Metaphor · Literary Devices',color:'#4fc3f7'},
+  {id:'spellingList',label:'Spelling Trap Zone',icon:'🚨',sub:'Silent Letters · Double Letters',color:'#ff4757'},
+];
+
+function renderHome(app){
+  const totalWords=Object.values(DB).flat().length;
+  const masteredCount=mastered.length;
+  const pct=Math.round(masteredCount/totalWords*100);
+  const streak=quizStats.streak||0;
+
+  app.innerHTML=`
+  <div class="fadeUp" style="padding:40px 0 24px;text-align:center;">
+    <div style="font-family:'Cinzel',serif;font-size:clamp(24px,6vw,48px);font-weight:900;
+      background:linear-gradient(135deg,#d4af37,#fff8dc,#d4af37);background-size:200% auto;
+      animation:shimmer 3s linear infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      background-clip:text;line-height:1.1;">CUET VOCAB<br>COMMAND CENTRE</div>
+    <div style="margin-top:8px;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase;">
+      Zero Marks Lost · Every Word Mastered
+    </div>
+  </div>
+
+  <div class="stat-grid fadeUp" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px;">
+    ${[
+      {l:'Mastered',v:masteredCount+'/'+totalWords,c:'var(--gold)'},
+      {l:'Correct',v:quizStats.correct,c:'var(--green)'},
+      {l:'Wrong',v:quizStats.wrong,c:'var(--red)'},
+      {l:'Streak 🔥',v:streak,c:'var(--purple)'},
+    ].map(s=>`<div class="card" style="padding:14px 10px;text-align:center;">
+      <div class="cinzel" style="font-size:clamp(18px,4vw,26px);color:${s.c};font-weight:700;">${s.v}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.08em;">${s.l}</div>
+    </div>`).join('')}
+  </div>
+
+  <div class="fadeUp" style="margin-bottom:32px;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;color:var(--muted);">
+      <span>Overall Mastery</span><span style="color:var(--gold);">${pct}%</span>
+    </div>
+    <div class="pbar-wrap"><div class="pbar" style="width:${pct}%"></div></div>
+    ${pct===100?'<div style="text-align:center;margin-top:10px;font-size:13px;color:var(--gold);">🏆 100% Mastered! You are CUET-ready!</div>':''}
+  </div>
+
+  <div class="grid fadeUp" id="module-grid"></div>
+
+  <div style="text-align:center;margin-top:28px;" class="fadeUp">
+    <button class="btn-danger cinzel" style="border-radius:50px;font-weight:700;letter-spacing:.1em;
+      box-shadow:0 4px 20px rgba(255,71,87,.4);font-family:'Cinzel',serif;"
+      onclick="navigate('spelling','spellingList')">🚨 Spelling Danger Zone</button>
+  </div>
+
+  <div class="fadeUp" style="text-align:center;margin-top:40px;padding:20px;background:rgba(212,175,55,.05);
+    border:1px solid rgba(212,175,55,.15);border-radius:16px;">
+    <div class="cinzel" style="font-size:14px;color:var(--gold);margin-bottom:8px;">📅 Daily Study Routine</div>
+    <div style="font-size:13px;color:var(--accent);line-height:1.8;">
+      <b>Day 1-3:</b> Study all flashcards once through<br>
+      <b>Day 4-7:</b> Quiz each category until 90%+<br>
+      <b>Day 8+:</b> Match the Column daily until automatic
+    </div>
+  </div>`;
+
+  const grid=document.getElementById('module-grid');
+  MODULES.forEach((m,i)=>{
+    const items=getItems(m.id);
+    const mCount=mastered.filter(w=>w.startsWith(m.id+'_')).length;
+    const mPct=Math.round(mCount/items.length*100);
+    const div=document.createElement('div');
+    div.className='card';
+    div.style=`padding:18px;animation:fadeUp ${.4+i*.06}s ease both;`;
+    div.innerHTML=`
+      <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div style="font-size:28px;flex-shrink:0;">${m.icon}</div>
+        <div style="flex:1;min-width:0;">
+          <div class="cinzel" style="font-size:13px;font-weight:700;color:${m.color};">${m.label}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">${m.sub}</div>
+          <div style="margin-top:8px;">
+            <div class="pbar-wrap" style="height:4px;"><div class="pbar" style="width:${mPct}%;background:${m.color};"></div></div>
+            <div style="font-size:10px;color:var(--muted);margin-top:3px;">${mCount}/${items.length} mastered</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="navigate('study','${m.id}')" style="background:${m.color}22;border:1px solid ${m.color}44;border-radius:8px;padding:7px 13px;color:var(--text);font-size:12px;cursor:pointer;font-family:inherit;transition:all .15s;">📖 Study</button>
+        <button onclick="navigate('quiz','${m.id}')" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 13px;color:var(--text);font-size:12px;cursor:pointer;font-family:inherit;transition:all .15s;">🎯 Quiz</button>
+        <button onclick="navigate('match','${m.id}')" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 13px;color:var(--text);font-size:12px;cursor:pointer;font-family:inherit;transition:all .15s;">🔗 Match</button>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+// =====================================================
+// STUDY SCREEN
+// =====================================================
+let studyIdx=0;let studyFlipped=false;
+
+function renderStudy(app){
+  const items=getItems(state.category);
+  if(!items.length){app.innerHTML='<p>No items.</p>';return;}
+  const item=items[studyIdx];
+  const mid=state.category+'_'+studyIdx;
+  const isMastered=mastered.includes(mid);
+
+  app.innerHTML=`
+  <div class="fadeUp">
+    ${topBar('📖 Study Mode',(studyIdx+1)+' / '+items.length+' cards')}
+    <div style="max-width:580px;margin:20px auto;">
+      <div class="pbar-wrap" style="margin-bottom:22px;"><div class="pbar" style="width:${((studyIdx+1)/items.length)*100}%"></div></div>
+
+      <div id="flashcard" onclick="flipCard()" style="min-height:260px;border-radius:20px;padding:36px 28px;
+        cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;
+        justify-content:center;position:relative;transition:all .4s ease;
+        background:${studyFlipped?'rgba(212,175,55,.1)':'rgba(255,255,255,.04)'};
+        border:2px solid ${studyFlipped?'var(--gold)':'rgba(255,255,255,.1)'};
+        box-shadow:${studyFlipped?'0 8px 40px rgba(212,175,55,.2)':'none'};">
+        ${isMastered?'<div style="position:absolute;top:12px;right:14px;font-size:20px;">⭐</div>':''}
+        ${!studyFlipped?`
+          <div style="font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:16px;">Tap to Reveal</div>
+          <div class="cinzel" style="font-size:clamp(20px,5vw,34px);font-weight:700;">${frontText(item,state.category)}</div>
+          ${extraText(item,state.category)?`<div class="tag" style="margin-top:14px;">${extraText(item,state.category)}</div>`:''}
+        `:`
+          <div style="font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;">Meaning</div>
+          <div class="cinzel" style="font-size:clamp(14px,3vw,18px);color:var(--gold);margin-bottom:14px;">${frontText(item,state.category)}</div>
+          <div style="font-size:clamp(14px,2.5vw,17px);line-height:1.7;max-width:420px;">${backText(item,state.category)}</div>
+          ${extraText(item,state.category)?`<div style="margin-top:16px;font-size:13px;color:var(--accent);font-style:italic;">${extraText(item,state.category)}</div>`:''}
+        `}
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:18px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-ghost cinzel" onclick="prevCard()" ${studyIdx===0?'disabled':''} style="font-family:'Cinzel',serif;">← Prev</button>
+        <button class="btn-ghost cinzel" onclick="flipCard()" style="font-family:'Cinzel',serif;">${studyFlipped?'Hide':'Reveal'}</button>
+        ${studyFlipped&&!isMastered?`<button class="btn-gold cinzel" onclick="markMastered('${mid}');renderStudy(document.getElementById('app'))" style="font-family:'Cinzel',serif;">⭐ Mastered</button>`:''}
+        <button class="btn-gold cinzel" onclick="nextCard()" ${studyIdx===items.length-1?'disabled':''} style="font-family:'Cinzel',serif;">Next →</button>
+      </div>
+      <div style="text-align:center;margin-top:14px;font-size:13px;color:var(--muted);">
+        ⭐ ${mastered.filter(w=>w.startsWith(state.category+'_')).length} / ${items.length} mastered in this section
+      </div>
+    </div>
+  </div>`;
+}
+
+function flipCard(){studyFlipped=!studyFlipped;renderStudy(document.getElementById('app'));}
+function prevCard(){if(studyIdx>0){studyIdx--;studyFlipped=false;renderStudy(document.getElementById('app'));}}
+function nextCard(){const items=getItems(state.category);if(studyIdx<items.length-1){studyIdx++;studyFlipped=false;renderStudy(document.getElementById('app'));}}
+
+// =====================================================
+// QUIZ SCREEN
+// =====================================================
+let quizQ=[],quizIdx=0,quizCorrect=0,quizWrong=0,quizSelected=null,quizDone=false;
+
+function buildQuiz(items,cat,count=12){
+  return shuffle(items).slice(0,Math.min(count,items.length)).map(item=>{
+    const q=frontText(item,cat);
+    const ans=cat==='confusingWords'?item.def1:backText(item,cat).replace(/<[^>]+>/g,'');
+    const distractors=shuffle(items.filter(i=>i!==item))
+      .slice(0,3).map(i=>cat==='confusingWords'?i.def1:backText(i,cat).replace(/<[^>]+>/g,''));
+    return{
+      q:'What is the meaning of: "'+q+'"?',
+      answer:ans,
+      options:shuffle([ans,...distractors]),
+      explanation:'"'+q+'" means: '+ans,
+      tag:cat==='oneWord'?item.category:cat==='idioms'?item.tag+' Idiom':cat==='foreignWords'?item.origin:'',
+    };
+  });
+}
+
+function renderQuiz(app){
+  const items=getItems(state.category);
+  if(!quizQ.length){quizQ=buildQuiz(items,state.category);quizIdx=0;quizCorrect=0;quizWrong=0;quizSelected=null;quizDone=false;}
+
+  if(quizDone){
+    const pct=Math.round(quizCorrect/quizQ.length*100);
+    app.innerHTML=`
+    <div class="bounceIn" style="padding:20px 0;">
+      ${topBar('Quiz Results','')}
+      <div style="text-align:center;padding:40px 20px;">
+        <div style="font-size:72px;">${pct>=90?'🏆':pct>=70?'💪':'📚'}</div>
+        <div class="cinzel" style="font-size:52px;color:${pct>=80?'var(--gold)':'var(--red)'};margin-top:10px;">${pct}%</div>
+        <div style="color:var(--accent);font-size:16px;margin-top:8px;">
+          ${pct>=90?'Outstanding! CUET Topper Material! 🎉':pct>=70?'Great progress! Keep grinding!':'More practice needed. You can do it!'}
+        </div>
+        <div style="display:flex;gap:28px;justify-content:center;margin-top:24px;">
+          <div><div class="cinzel" style="font-size:36px;color:var(--green);">${quizCorrect}</div><div style="font-size:12px;color:var(--muted);">Correct</div></div>
+          <div><div class="cinzel" style="font-size:36px;color:var(--red);">${quizWrong}</div><div style="font-size:12px;color:var(--muted);">Wrong</div></div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap;">
+          <button class="btn-gold cinzel" onclick="navigate('home')" style="font-family:'Cinzel',serif;">← Home</button>
+          <button class="btn-ghost cinzel" onclick="retryQuiz()" style="font-family:'Cinzel',serif;">Retry Quiz</button>
+        </div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const q=quizQ[quizIdx];
+  app.innerHTML=`
+  <div class="fadeUp">
+    ${topBar('🎯 Quiz Mode','Q'+(quizIdx+1)+' / '+quizQ.length)}
+    <div style="max-width:580px;margin:20px auto;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;">
+        <span style="color:var(--green);">✓ ${quizCorrect}</span>
+        <span style="color:var(--red);">✗ ${quizWrong}</span>
+      </div>
+      <div class="pbar-wrap" style="margin-bottom:24px;">
+        <div class="pbar" style="width:${(quizIdx/quizQ.length)*100}%"></div>
+      </div>
+      <div class="card" style="padding:24px 20px;margin-bottom:18px;" id="qcard">
+        ${q.tag?`<div class="tag" style="margin-bottom:12px;">${q.tag}</div>`:''}
+        <div class="cinzel" style="font-size:clamp(15px,3.5vw,21px);line-height:1.5;">${q.q}</div>
+      </div>
+      <div id="options-wrap" style="display:flex;flex-direction:column;gap:10px;">
+        ${q.options.map((opt,i)=>`
+          <button id="opt_${i}" onclick="selectAnswer(${i})" style="
+            background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+            border-radius:12px;padding:14px 18px;color:var(--text);
+            font-size:clamp(13px,2.5vw,15px);text-align:left;cursor:pointer;
+            font-family:'Crimson Pro',serif;transition:all .2s;line-height:1.5;">
+            <span class="cinzel" style="color:var(--gold);margin-right:8px;">${['A','B','C','D'][i]}.</span>${opt}
+          </button>`).join('')}
+      </div>
+      <div id="feedback" style="display:none;margin-top:14px;padding:14px 18px;border-radius:12px;font-size:14px;line-height:1.6;animation:fadeUp .3s ease;"></div>
+    </div>
+  </div>`;
+}
+
+function selectAnswer(optIdx){
+  if(quizSelected!==null)return;
+  const q=quizQ[quizIdx];
+  const chosen=q.options[optIdx];
+  quizSelected=optIdx;
+  const isCorrect=chosen===q.answer;
+
+  // Update streaks
+  if(isCorrect){
+    quizCorrect++;quizStats.correct++;quizStats.streak++;
+    quizStats.maxStreak=Math.max(quizStats.maxStreak,quizStats.streak);
+  } else {
+    quizWrong++;quizStats.wrong++;quizStats.streak=0;
+  }
+  saveStats();
+
+  // Style buttons
+  q.options.forEach((opt,i)=>{
+    const btn=document.getElementById('opt_'+i);
+    if(!btn)return;
+    if(opt===q.answer){btn.style.background='rgba(76,175,80,.25)';btn.style.borderColor='#4caf50';btn.style.color='#a5d6a7';}
+    else if(i===optIdx&&!isCorrect){btn.style.background='rgba(244,67,54,.25)';btn.style.borderColor='#f44336';btn.style.color='#ef9a9a';
+      document.getElementById('qcard').style.animation='wrongShake .4s ease';}
+    btn.style.cursor='default';
+  });
+
+  // Feedback
+  const fb=document.getElementById('feedback');
+  fb.style.display='block';
+  fb.style.background=isCorrect?'rgba(76,175,80,.1)':'rgba(244,67,54,.1)';
+  fb.style.border=`1px solid ${isCorrect?'#4caf5055':'#f4433655'}`;
+  fb.innerHTML=`<strong style="color:${isCorrect?'var(--green)':'var(--red)'};">${isCorrect?'✓ Correct! ':'✗ Wrong. '}</strong>${q.explanation}`;
+
+  setTimeout(()=>{
+    if(quizIdx+1>=quizQ.length){quizDone=true;}
+    else quizIdx++;
+    quizSelected=null;
+    renderQuiz(document.getElementById('app'));
+  },1000);
+}
+
+function retryQuiz(){quizQ=[];renderQuiz(document.getElementById('app'));}
+
+// =====================================================
+// MATCH THE COLUMN
+// =====================================================
+let matchItems=null,matchSelected=null,matchDone={},matchScore=0,matchRound=0;
+
+function newMatchRound(){
+  const items=getItems(state.category);
+  const sample=shuffle(items).slice(0,5);
+  matchItems={
+    lefts:sample.map((it,i)=>({id:i,text:matchLeft(it,state.category)})),
+    rights:shuffle(sample.map((it,i)=>({id:i,text:matchRight(it,state.category)}))),
+  };
+  matchSelected=null;matchDone={};matchScore=0;
+}
+
+function matchLeft(item,cat){
+  if(cat==='oneWord')return item.term;
+  if(cat==='idioms')return item.idiom;
+  if(cat==='confusingWords')return item.word1;
+  if(cat==='foreignWords')return item.word;
+  if(cat==='personalityAdj')return item.word;
+  if(cat==='figuresOfSpeech')return item.figure;
+  return frontText(item,cat);
+}
+function matchRight(item,cat){
+  if(cat==='oneWord')return item.meaning;
+  if(cat==='idioms')return item.meaning;
+  if(cat==='confusingWords')return item.def1;
+  if(cat==='foreignWords')return item.meaning;
+  if(cat==='personalityAdj')return item.meaning;
+  if(cat==='figuresOfSpeech')return item.definition;
+  return backText(item,cat).replace(/<[^>]+>/g,'');
+}
+
+function renderMatch(app){
+  if(!matchItems||matchRound===0)newMatchRound();
+  const matchedCount=Object.keys(matchDone).length;
+  const allDone=matchedCount===5;
+
+  app.innerHTML=`
+  <div class="fadeUp">
+    ${topBar('🔗 Match the Column','CUET Exam Format · Round '+(matchRound+1))}
+    <div style="max-width:660px;margin:20px auto;">
+      <div style="text-align:center;font-size:13px;color:var(--muted);margin-bottom:18px;">
+        ${matchSelected!==null?'Now click the correct meaning in Column B →':'Click a word in Column A to begin'}
+      </div>
+      ${allDone?`
+        <div class="bounceIn" style="text-align:center;padding:40px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);border-radius:20px;">
+          <div style="font-size:56px;">🎉</div>
+          <div class="cinzel" style="font-size:42px;color:var(--gold);margin-top:8px;">5/5</div>
+          <div style="color:var(--accent);margin-top:8px;">Perfect Round!</div>
+          <button class="btn-gold cinzel" onclick="nextMatchRound()" style="margin-top:20px;font-family:'Cinzel',serif;">Next Round →</button>
+        </div>
+      `:`
+        <div style="display:flex;gap:12px;">
+          <div style="flex:1;">
+            <div class="cinzel" style="text-align:center;padding:8px;margin-bottom:10px;font-size:12px;color:var(--gold);border-bottom:1px solid rgba(212,175,55,.2);">Column A</div>
+            ${matchItems.lefts.map(item=>{
+              const isDone=matchDone[item.id]!==undefined;
+              const isSel=matchSelected===item.id;
+              return`<div onclick="selectLeft(${item.id})" style="
+                padding:12px 14px;margin-bottom:8px;border-radius:10px;min-height:54px;
+                display:flex;align-items:center;cursor:${isDone?'default':'pointer'};
+                background:${isDone?'rgba(76,175,80,.15)':isSel?'rgba(212,175,55,.2)':'rgba(255,255,255,.05)'};
+                border:1px solid ${isDone?'#4caf5055':isSel?'var(--gold)':'rgba(255,255,255,.1)'};
+                color:${isDone?'#a5d6a7':'var(--text)'};font-size:14px;transition:all .2s;">
+                ${isDone?'✓ ':''}<b style="color:${isDone?'#a5d6a7':isSel?'var(--gold)':'var(--text)'};">${item.text}</b>
+              </div>`;
+            }).join('')}
+          </div>
+          <div style="flex:1;">
+            <div class="cinzel" style="text-align:center;padding:8px;margin-bottom:10px;font-size:12px;color:var(--purple);border-bottom:1px solid rgba(192,160,255,.2);">Column B</div>
+            ${matchItems.rights.map(item=>{
+              const isDone=Object.values(matchDone).includes(item.id);
+              return`<div onclick="selectRight(${item.id})" style="
+                padding:12px 14px;margin-bottom:8px;border-radius:10px;min-height:54px;
+                display:flex;align-items:center;cursor:${isDone?'default':'pointer'};
+                background:${isDone?'rgba(76,175,80,.15)':'rgba(255,255,255,.05)'};
+                border:1px solid ${isDone?'#4caf5055':'rgba(255,255,255,.1)'};
+                color:${isDone?'#a5d6a7':'var(--text)'};font-size:13px;line-height:1.5;transition:all .2s;">
+                ${isDone?'✓ ':''}<span>${item.text}</span>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+          <div style="font-size:13px;color:var(--muted);">Matched: ${matchedCount}/5</div>
+          <button class="btn-ghost cinzel" onclick="nextMatchRound()" style="font-family:'Cinzel',serif;font-size:12px;">New Round</button>
+        </div>
+      `}
+    </div>
+  </div>`;
+}
+
+function selectLeft(id){
+  const isDone=matchDone[id]!==undefined;
+  if(isDone)return;
+  matchSelected=id;
+  renderMatch(document.getElementById('app'));
+}
+
+function selectRight(rightId){
+  if(matchSelected===null)return;
+  const isDone=Object.values(matchDone).includes(rightId);
+  if(isDone)return;
+  if(matchSelected===rightId){
+    matchDone[matchSelected]=rightId;
+    matchScore++;
+    matchSelected=null;
+    if(Object.keys(matchDone).length===5){showToast('🎉 Perfect Round! All Matched!');}
+    renderMatch(document.getElementById('app'));
+  } else {
+    showToast('❌ Wrong! Try again.');
+    matchSelected=null;
+    renderMatch(document.getElementById('app'));
+  }
+}
+
+function nextMatchRound(){matchRound++;newMatchRound();renderMatch(document.getElementById('app'));}
+
+// =====================================================
+// SPELLING SCREEN
+// =====================================================
+let spMode='study',spIdx=0,spInput='',spResult=null,spScore={c:0,w:0};
+let spWords=[];
+
+function renderSpelling(app){
+  if(!spWords.length)spWords=shuffle(DB.spellingList);
+
+  app.innerHTML=`
+  <div class="fadeUp">
+    ${topBar('🚨 Spelling Danger Zone','Silent Letters · Double Letters')}
+    <div style="max-width:540px;margin:20px auto;">
+      <div style="display:flex;gap:8px;margin-bottom:20px;">
+        ${['study','test'].map(m=>`
+          <button onclick="setSpMode('${m}')" style="flex:1;padding:10px;border-radius:10px;cursor:pointer;
+            background:${spMode===m?'var(--gold)':'rgba(255,255,255,.05)'};
+            border:${spMode===m?'none':'1px solid rgba(255,255,255,.1)'};
+            color:${spMode===m?'#000':'var(--text)'};font-family:'Cinzel',serif;font-size:13px;
+            font-weight:${spMode===m?'700':'400'};">
+            ${m==='study'?'📖 Study Cards':'✍️ Spelling Test'}
+          </button>`).join('')}
+      </div>
+      ${spMode==='study'?renderSpStudy():renderSpTest()}
+    </div>
+  </div>`;
+}
+
+function renderSpStudy(){
+  return DB.spellingList.map((w,i)=>`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;
+      padding:16px 18px;margin-bottom:10px;background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);border-radius:12px;">
+      <div>
+        <div class="cinzel" style="font-size:19px;">${w.word}</div>
+        <div style="font-size:12px;color:var(--accent);margin-top:5px;font-style:italic;">💡 ${w.tip}</div>
+      </div>
+      <div style="font-size:11px;padding:3px 8px;background:rgba(255,71,87,.2);color:#ff6b7a;border-radius:6px;white-space:nowrap;margin-left:10px;flex-shrink:0;">TRAP</div>
+    </div>`).join('');
+}
+
+function renderSpTest(){
+  const w=spWords[spIdx];
+  return`
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;">
+      <span style="color:var(--green);">✓ ${spScore.c}</span>
+      <span style="color:var(--muted);">Word ${spIdx+1}/${spWords.length}</span>
+      <span style="color:var(--red);">✗ ${spScore.w}</span>
+    </div>
+    <div class="pbar-wrap" style="margin-bottom:20px;"><div class="pbar" style="width:${(spIdx/spWords.length)*100}%"></div></div>
+    <div style="text-align:center;padding:28px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;margin-bottom:16px;">
+      <div style="font-size:11px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;">Spell this word — hint below:</div>
+      <div class="cinzel" style="font-size:18px;color:var(--gold);font-style:italic;">💡 ${w.tip}</div>
+    </div>
+    <input id="sp-input" type="text" value="${spInput}" oninput="spInput=this.value"
+      onkeydown="if(event.key==='Enter'){${spResult?'nextSpWord()':'checkSpelling()'}}"
+      placeholder="Type the word..."
+      style="margin-bottom:12px;border-color:${spResult==='correct'?'var(--green)':spResult==='wrong'?'var(--red)':'rgba(255,255,255,.15)'};
+      background:${spResult==='correct'?'rgba(76,175,80,.1)':spResult==='wrong'?'rgba(244,67,54,.1)':'rgba(255,255,255,.06)'};
+      ${spResult?'pointer-events:none;':''}"/>
+    ${spResult?`
+      <div style="padding:12px 16px;border-radius:12px;text-align:center;margin-bottom:12px;animation:fadeUp .3s ease;
+        background:${spResult==='correct'?'rgba(76,175,80,.12)':'rgba(244,67,54,.12)'};">
+        ${spResult==='correct'?
+          `<span style="color:var(--green);font-size:16px;">✓ Correct! "${w.word}"</span>`:
+          `<span style="color:var(--red);font-size:16px;">✗ It's spelled: <b class="cinzel">${w.word}</b></span>`}
+      </div>
+      <button class="btn-gold cinzel" onclick="nextSpWord()" style="width:100%;font-family:'Cinzel',serif;">Next →</button>
+    `:`
+      <button class="btn-gold cinzel" onclick="checkSpelling()" style="width:100%;font-family:'Cinzel',serif;" ${spInput.trim()?'':'disabled'}>Check ✓</button>
+    `}`;
+}
+
+function setSpMode(m){spMode=m;spIdx=0;spInput='';spResult=null;spScore={c:0,w:0};spWords=shuffle(DB.spellingList);renderSpelling(document.getElementById('app'));}
+function checkSpelling(){
+  const w=spWords[spIdx];
+  const correct=spInput.trim().toLowerCase()===w.word.toLowerCase();
+  spResult=correct?'correct':'wrong';
+  if(correct)spScore.c++;else spScore.w++;
+  renderSpelling(document.getElementById('app'));
+}
+function nextSpWord(){spInput='';spResult=null;if(spIdx<spWords.length-1){spIdx++;}else{spIdx=0;spWords=shuffle(DB.spellingList);}renderSpelling(document.getElementById('app'));}
+
+// =====================================================
+// SHARED TOP BAR
+// =====================================================
+function topBar(title,sub){
+  return`<div style="display:flex;align-items:center;gap:12px;padding:8px 0 16px;">
+    <button class="btn-ghost cinzel" onclick="navigate('home')" style="font-family:'Cinzel',serif;padding:8px 14px;font-size:12px;">← Home</button>
+    <div>
+      <div class="cinzel" style="font-size:16px;">${title}</div>
+      ${sub?`<div style="font-size:12px;color:var(--muted);">${sub}</div>`:''}
+    </div>
+  </div>`;
+}
+
+// =====================================================
+// PWA INSTALL
+// =====================================================
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;
+  setTimeout(()=>{document.getElementById('install-banner').style.display='block';},3000);
+});
+function installPWA(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('install-banner').style.display='none';});
+}
+window.addEventListener('appinstalled',()=>{showToast('✅ App Installed! Study offline anytime!',3000);});
+
+// =====================================================
+// SERVICE WORKER REGISTRATION
+// =====================================================
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js').then(reg=>{
+      console.log('SW registered');
+    }).catch(err=>console.log('SW failed:',err));
+  });
+}
+
+// =====================================================
+// KEYBOARD SHORTCUTS
+// =====================================================
+document.addEventListener('keydown',e=>{
+  if(state.screen==='study'){
+    if(e.key==='ArrowRight')nextCard();
+    else if(e.key==='ArrowLeft')prevCard();
+    else if(e.key===' '){e.preventDefault();flipCard();}
+  }
+});
+
+// =====================================================
+// INIT
+// =====================================================
+// Reset quiz state when module changes
+const _nav=navigate;
+window.navigate=function(screen,cat){
+  if(cat&&cat!==state.category){quizQ=[];matchItems=null;matchRound=0;studyIdx=0;studyFlipped=false;}
+  state={screen,category:cat};render();
+};
+
+render();
+</script>
+</body>
+</html>
